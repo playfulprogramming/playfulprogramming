@@ -10,6 +10,4 @@
 
 Read up on JS Primitives and be able to answer how `null` and `undefined` are different:
 
-<!-- ::start:link-preview -->
 [MDN: JS Primitives](https://developer.mozilla.org/en-US/docs/Glossary/Primitive)
-<!-- ::end:link-preview -->

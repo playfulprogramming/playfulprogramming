@@ -10,9 +10,7 @@
 
 Before doing this exercise, read a little bit about the input tag:
 
-<!-- ::start:link-preview -->
 [MDN: Input Element Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input)
-<!-- ::end:link-preview -->
 
 Input tags can do a lot of things! We’ll only be using the “text” type in this homework, but it’s useful to know about the other options and attributes that are there.
 

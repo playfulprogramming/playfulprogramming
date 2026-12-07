@@ -11,7 +11,7 @@
 Use Flexbox or Grid to make your website responsive
 
 <!-- ::start:link-preview -->
-[Web Fundamentals: Flexbox](posts/web-fundamentals-flexbox)
+[Web Fundamentals: Flexbox](/posts/web-fundamentals-flexbox)
 <!-- ::end:link-preview -->
 
 <!-- ::start:link-preview -->
