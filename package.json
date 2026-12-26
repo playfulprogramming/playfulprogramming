@@ -41,7 +41,8 @@
 		"bench:markdown": "node scripts/bench-markdown/build.ts",
 		"compare:dist": "node scripts/bench-markdown/compare-dist.ts",
 		"preview": "astro preview",
-		"format": "prettier -w . --cache --plugin-search-dir=.",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"lint": "nx run lint",
 		"hoof:generate": "openapi-typescript 'https://hoof.playfulprogramming.com/docs/openapi.json' -o src/utils/hoof/schema.d.ts",
 		"check": "nx run check",
@@ -117,11 +118,10 @@
 		"nx": "23.2.0",
 		"octokit": "^5.0.5",
 		"openapi-typescript": "^7.13.0",
+		"oxfmt": "0.83.0",
 		"playwright": "1.63.0",
 		"postcss-html": "^2.0.0",
 		"postcss-scss": "^4.0.9",
-		"prettier": "^3.9.6",
-		"prettier-plugin-astro": "^0.14.1",
 		"react": "npm:@preact/compat@18.3.2",
 		"react-dom": "npm:@preact/compat@18.3.2",
 		"rehype-katex": "^7.0.1",
@@ -158,7 +158,7 @@
 	},
 	"lint-staged": {
 		"*.{js,ts,tsx,astro}": "eslint --cache --fix",
-		"*.{js,ts,tsx,astro,jsx}": "prettier --write",
+		"*.{js,ts,tsx,astro,jsx}": "oxfmt --no-error-on-unmatched-pattern",
 		"*.{scss,astro,css}": "stylelint"
 	},
 	"dependencies": {

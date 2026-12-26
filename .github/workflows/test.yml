@@ -33,6 +33,9 @@ jobs:
       - uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
       - uses: nrwl/nx-set-shas@afb73a62d26e41464e9254689e1fd6122ee683c1 # v5.0.1
 
+      - name: Check formatting
+        run: pnpm format:check
+
       - name: Set Docker UID/GID
         run: |
           echo "UID=$(id -u)" >> $GITHUB_ENV

@@ -110,7 +110,7 @@ async function generateEpubHTML({
 	const vfile = await getMarkdownVFile(post);
 	vfile.data.collectionLinks = collectionLinks;
 
-	// Replace our Prettier useTabs with two spaces for ebook consistency
+	// Replace our oxfmt useTabs with two spaces for ebook consistency
 	let contents = vfile.value.toString();
 	let didReplace = true;
 	while (didReplace) {
