@@ -61,9 +61,9 @@ const professionalCalendar = generateCalendar(professionalActivityLevel);
 					value="newcomer"
 					checked
 				/>
-				<label for="newcomer-checkbox" class="text-style-body-medium"
-					>Newcomer</label
-				>
+				<label for="newcomer-checkbox" class="text-style-body-medium">
+					Newcomer
+				</label>
 			</div>
 			<div class={styles.checkboxContainer}>
 				<input
@@ -74,9 +74,9 @@ const professionalCalendar = generateCalendar(professionalActivityLevel);
 					id="midlevel-checkbox"
 					value="mid-level"
 				/>
-				<label for="midlevel-checkbox" class="text-style-body-medium"
-					>Mid-level</label
-				>
+				<label for="midlevel-checkbox" class="text-style-body-medium">
+					Mid-level
+				</label>
 			</div>
 			<div class={styles.checkboxContainer}>
 				<input
@@ -87,9 +87,9 @@ const professionalCalendar = generateCalendar(professionalActivityLevel);
 					id="professional-checkbox"
 					value="professional"
 				/>
-				<label for="professional-checkbox" class="text-style-body-medium"
-					>Professional</label
-				>
+				<label for="professional-checkbox" class="text-style-body-medium">
+					Professional
+				</label>
 			</div>
 		</fieldset>
 		<div
@@ -132,28 +132,26 @@ const professionalCalendar = generateCalendar(professionalActivityLevel);
 
 	<div class={styles.calendarContainer} aria-hidden="true">
 		<div class={styles.calendar} id="contribution-graph">
-			{
-				newcomerCalendar.map((week, weekI) => {
-					return (
-						<div
-							class={styles.week}
-							data-identity="week"
-							data-identity-num={weekI}
-						>
-							{week.map((day, dayI) => {
-								return (
-									<div
-										data-identity="day"
-										data-identity-num={dayI}
-										class={`${styles.day}`}
-										data-activity-level={day}
-									/>
-								);
-							})}
-						</div>
-					);
-				})
-			}
+			{newcomerCalendar.map((week, weekI) => {
+				return (
+					<div
+						class={styles.week}
+						data-identity="week"
+						data-identity-num={weekI}
+					>
+						{week.map((day, dayI) => {
+							return (
+								<div
+									data-identity="day"
+									data-identity-num={dayI}
+									class={`${styles.day}`}
+									data-activity-level={day}
+								/>
+							);
+						})}
+					</div>
+				);
+			})}
 		</div>
 	</div>
 

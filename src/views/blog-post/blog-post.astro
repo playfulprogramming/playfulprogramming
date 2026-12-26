@@ -80,40 +80,29 @@ const GHLink = `https://github.com/${siteMetadata.repoPath}/tree/main/content/${
 
 <main>
 	<BlogPostLayout hideLeftSidebar={!postHeadings.length}>
-		{
-			postHeadings?.length > 0 && (
-				<TableOfContentsMobile
-					slot="mobile-menu"
-					headingsWithId={postHeadings}
-				/>
-			)
-		}
+		{postHeadings?.length > 0 && (
+			<TableOfContentsMobile slot="mobile-menu" headingsWithId={postHeadings} />
+		)}
 		<PostTitleHeader
 			slot="header"
 			post={post}
 			versions={versions}
 			authors={authors}
 		>
-			{
-				post.collection ? (
-					<SeriesToC
-						post={post}
-						postSeries={collectionPosts!}
-						collection={collection}
-					/>
-				) : null
-			}
-			{
-				post.locales && post.locales.length > 1 ? (
-					<TranslationsHeader locales={post.locales} />
-				) : null
-			}
+			{post.collection ? (
+				<SeriesToC
+					post={post}
+					postSeries={collectionPosts!}
+					collection={collection}
+				/>
+			) : null}
+			{post.locales && post.locales.length > 1 ? (
+				<TranslationsHeader locales={post.locales} />
+			) : null}
 		</PostTitleHeader>
-		{
-			postHeadings?.length ? (
-				<TableOfContents slot="left" headingsWithId={postHeadings} />
-			) : null
-		}
+		{postHeadings?.length ? (
+			<TableOfContents slot="left" headingsWithId={postHeadings} />
+		) : null}
 		<section
 			class="post-body"
 			data-testid="post-body-div"
@@ -123,37 +112,33 @@ const GHLink = `https://github.com/${siteMetadata.repoPath}/tree/main/content/${
 				{m.title_post_contents()}
 			</h2>
 			<Content content={postHtml.content} />
-			{
-				collectionPosts?.length ? (
-					<ArticleNav
-						post={post}
-						collection={collection}
-						collectionPosts={collectionPosts}
-					/>
-				) : null
-			}
+			{collectionPosts?.length ? (
+				<ArticleNav
+					post={post}
+					collection={collection}
+					collectionPosts={collectionPosts}
+				/>
+			) : null}
 		</section>
 		<aside slot="right" aria-labelledby="related-posts-heading">
 			<RelatedPosts post={post} headingId="related-posts-heading" />
 		</aside>
 		<footer role="contentinfo" class={styles.footer}>
-			{
-				license ? (
-					<a
-						aria-label={m.label_post_licensed_with({
-							license: license.displayName,
-						})}
-						href={license.explainLink}
-						class={styles.licenseImageContainer}
-					>
-						<img
-							class={styles.licenseImage}
-							src={license.footerImg}
-							alt={license.licenceType}
-						/>
-					</a>
-				) : null
-			}
+			{license ? (
+				<a
+					aria-label={m.label_post_licensed_with({
+						license: license.displayName,
+					})}
+					href={license.explainLink}
+					class={styles.licenseImageContainer}
+				>
+					<img
+						class={styles.licenseImage}
+						src={license.footerImg}
+						alt={license.licenceType}
+					/>
+				</a>
+			) : null}
 			<MailingList />
 			<div class={styles.buttonsContainer}>
 				<LargeButton tag="a" href={GHLink} variant="primary">

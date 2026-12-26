@@ -30,15 +30,13 @@ const absoluteLocalizedUrl = (locale: Locale) =>
 	hreflang="x-default"
 />
 <>
-	{
-		providedLangs?.length
-			? providedLangs.map((locale) => (
-					<link
-						rel="alternate"
-						href={absoluteLocalizedUrl(locale)}
-						hreflang={new Intl.Locale(locale).toString()}
-					/>
-				))
-			: null
-	}
+	{providedLangs?.length
+		? providedLangs.map((locale) => (
+				<link
+					rel="alternate"
+					href={absoluteLocalizedUrl(locale)}
+					hreflang={new Intl.Locale(locale).toString()}
+				/>
+			))
+		: null}
 </>

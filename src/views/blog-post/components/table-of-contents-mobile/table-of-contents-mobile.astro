@@ -56,27 +56,22 @@ const headingsToDisplaySlugs = headingsToDisplay.map((item) => item.slug);
 		id="mobileTocList"
 		inert
 	>
-		{
-			headingsToDisplay.map((headingInfo, i) => {
-				const liClassNames = classnames(styles.tableListItem, {
-					[styles.depth1]: headingInfo.depth === 1,
-					[styles.depth2]: headingInfo.depth === 2,
-					["toc-is-active"]: i === 0,
-				});
-				return (
-					<li class={liClassNames} data-headingitem="true">
-						<a
-							class={`text-style-button-regular`}
-							href={`#${headingInfo.slug}`}
-						>
-							<span class={styles.tableListItemLinkInner}>
-								{headingInfo.value}
-							</span>
-						</a>
-					</li>
-				);
-			})
-		}
+		{headingsToDisplay.map((headingInfo, i) => {
+			const liClassNames = classnames(styles.tableListItem, {
+				[styles.depth1]: headingInfo.depth === 1,
+				[styles.depth2]: headingInfo.depth === 2,
+				["toc-is-active"]: i === 0,
+			});
+			return (
+				<li class={liClassNames} data-headingitem="true">
+					<a class={`text-style-button-regular`} href={`#${headingInfo.slug}`}>
+						<span class={styles.tableListItemLinkInner}>
+							{headingInfo.value}
+						</span>
+					</a>
+				</li>
+			);
+		})}
 	</ol>
 </aside>
 

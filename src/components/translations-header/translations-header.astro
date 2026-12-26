@@ -30,20 +30,18 @@ const titleId = "translations-header-title";
 			</span>
 		</div>
 		<ul class={style.links} role="list" aria-labelledby={titleId}>
-			{
-				props.locales.sort().map((locale) => (
-					<li>
-						<a
-							lang={locale}
-							href={localizeHref(path, { locale })}
-							aria-current={locale === currentLocale ? "page" : undefined}
-							class="text-style-body-large-bold"
-						>
-							{languages[locale]}
-						</a>
-					</li>
-				))
-			}
+			{props.locales.sort().map((locale) => (
+				<li>
+					<a
+						lang={locale}
+						href={localizeHref(path, { locale })}
+						aria-current={locale === currentLocale ? "page" : undefined}
+						class="text-style-body-large-bold"
+					>
+						{languages[locale]}
+					</a>
+				</li>
+			))}
 		</ul>
 	</div>
 </div>

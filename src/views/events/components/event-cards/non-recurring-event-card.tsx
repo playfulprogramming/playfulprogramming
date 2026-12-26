@@ -105,7 +105,9 @@ export function NonRecurringEventsCard({ event }: NonRecurringEventsCardProps) {
 								/>
 							) : null}
 							<div className={style.topicCardTextContainer}>
-								<p className={`text-style-body-small-bold ${style.topicLocation}`}>
+								<p
+									className={`text-style-body-small-bold ${style.topicLocation}`}
+								>
 									{m.events_card_event_info_location()}
 								</p>
 								<p className={`text-style-body-small-bold ${style.topicDesc}`}>

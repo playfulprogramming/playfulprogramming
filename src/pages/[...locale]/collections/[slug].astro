@@ -117,8 +117,10 @@ if (collection?.chapterList?.length) {
 		publishedTime={collection.published}
 		noindex={collection.noindex}
 		type={collection.type}
-		shareImage={collection.socialImgMeta?.relativeServerPath ||
-			collection.coverImgMeta.relativeServerPath}
+		shareImage={
+			collection.socialImgMeta?.relativeServerPath ||
+			collection.coverImgMeta.relativeServerPath
+		}
 		providedLangs={collection.locales}
 	/>
 	<main>
@@ -131,15 +133,13 @@ if (collection?.chapterList?.length) {
 			<div class="collection-post-list">
 				<SubHeader tag="h2" text={m.desc_chapter_listing()} />
 				<ol>
-					{
-						collectionData.map((props) => {
-							return (
-								<li>
-									<CollectionChapter {...props} />
-								</li>
-							);
-						})
-					}
+					{collectionData.map((props) => {
+						return (
+							<li>
+								<CollectionChapter {...props} />
+							</li>
+						);
+					})}
 				</ol>
 			</div>
 		</section>

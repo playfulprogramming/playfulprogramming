@@ -41,10 +41,8 @@
 	picture {
 		display: flex;
 		height: calc(
-			var(--contributor_avatar_size) +
-				var(--contributor_avatar_border_width) - var(
-					--contributor_container-offset
-				)
+			var(--contributor_avatar_size) + var(--contributor_avatar_border_width) -
+				var(--contributor_container-offset)
 		);
 		position: relative;
 	}
@@ -70,9 +68,8 @@
 			grid-column: 2;
 			margin-top: var(--contributor_btn_margin-top);
 			margin-right: calc(
-				var(--contributor_btn_margin-end) - var(
-						--contributor_padding-horizontal
-					)
+				var(--contributor_btn_margin-end) -
+					var(--contributor_padding-horizontal)
 			);
 		}
 

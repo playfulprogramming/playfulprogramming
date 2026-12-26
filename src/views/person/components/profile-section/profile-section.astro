@@ -107,13 +107,11 @@ const roles = person.roles
 			<div>
 				<div class={styles.nameAndPronouns}>
 					<h1 class={`text-style-headline-4 ${styles.name}`}>{person.name}</h1>
-					{
-						person.pronouns && (
-							<h2 class={`text-style-body-medium-bold ${styles.pronouns}`}>
-								{person.pronouns}
-							</h2>
-						)
-					}
+					{person.pronouns && (
+						<h2 class={`text-style-body-medium-bold ${styles.pronouns}`}>
+							{person.pronouns}
+						</h2>
+					)}
 				</div>
 				<p class={`text-style-body-medium ${styles.bio}`}>
 					{person.description}
@@ -125,49 +123,45 @@ const roles = person.roles
 			role="list"
 			aria-label={m.label_social_media_links_for({ name: person.name })}
 		>
-			{
-				socials.map((social) => {
-					const href = social.href(person.socials);
-					if (!href) return [];
-					return (
-						<li>
-							<a
-								rel="me"
-								href={href}
-								class={`text-style-button-regular ${styles.socialLink}`}
-							>
-								<Icon
-									width={iconSize}
-									height={iconSize}
-									name={social.icon as never}
-									class={styles.linkIcon}
-								/>
-								{social.name}
-							</a>
-						</li>
-					);
-				})
-			}
+			{socials.map((social) => {
+				const href = social.href(person.socials);
+				if (!href) return [];
+				return (
+					<li>
+						<a
+							rel="me"
+							href={href}
+							class={`text-style-button-regular ${styles.socialLink}`}
+						>
+							<Icon
+								width={iconSize}
+								height={iconSize}
+								name={social.icon as never}
+								class={styles.linkIcon}
+							/>
+							{social.name}
+						</a>
+					</li>
+				);
+			})}
 		</ul>
 		<ul
 			class={styles.rolesList}
 			role="list"
 			aria-label={m.label_contributor_roles()}
 		>
-			{
-				roles.map((role) => (
-					<li class={styles.role}>
-						<img
-							src={`/stickers/role_${role.id}.svg`}
-							alt=""
-							class={`${styles.rolePic}`}
-						/>
-						<span class={`text-style-body-small-bold ${styles.roleName}`}>
-							{role.prettyname}
-						</span>
-					</li>
-				))
-			}
+			{roles.map((role) => (
+				<li class={styles.role}>
+					<img
+						src={`/stickers/role_${role.id}.svg`}
+						alt=""
+						class={`${styles.rolePic}`}
+					/>
+					<span class={`text-style-body-small-bold ${styles.roleName}`}>
+						{role.prettyname}
+					</span>
+				</li>
+			))}
 		</ul>
 	</div>
 </section>

@@ -20,16 +20,20 @@ import Sun from "#src/views/collection-framework-field-guide/components/book-cov
 		</p>
 		<div class={styles.titleContainer} data-no-max-width>
 			<div></div>
-			<div class={styles.sparkContainer}><LeftTitleSpark /></div>
+			<div class={styles.sparkContainer}>
+				<LeftTitleSpark />
+			</div>
 			<h1 id="hero-title" class={`text-style-headline-1 ${styles.seriesTitle}`}>
 				The Framework Field Guide
 			</h1>
-			<div class={styles.sparkContainer}><RightTitleSpark /></div>
+			<div class={styles.sparkContainer}>
+				<RightTitleSpark />
+			</div>
 			<div></div>
 		</div>
 		<p class={`text-style-headline-5 ${styles.explainer}`}>
-			A practical way to learn <span class={styles.frameworkName}>Angular</span
-			>, <span class={styles.frameworkName}>React</span> &
+			A practical way to learn <span class={styles.frameworkName}>Angular</span>
+			, <span class={styles.frameworkName}>React</span> &
 			<span class={styles.frameworkName}>Vue</span> all at once
 		</p>
 		<ul class={styles.booksContainer}>
@@ -39,9 +43,7 @@ import Sun from "#src/views/collection-framework-field-guide/components/book-cov
 					<p class={`text-style-headline-4 ${styles.bookPartName}`}>
 						Fundamentals
 					</p>
-					<SmallFilledButton
-						href="/collections/framework-field-guide-fundamentals"
-					>
+					<SmallFilledButton href="/collections/framework-field-guide-fundamentals">
 						Read now
 					</SmallFilledButton>
 					<p class={`text-style-body-medium-bold ${styles.bookPartBottomText}`}>
@@ -56,9 +58,7 @@ import Sun from "#src/views/collection-framework-field-guide/components/book-cov
 					<p class={`text-style-headline-4 ${styles.bookPartName}`}>
 						Ecosystem
 					</p>
-					<SmallFilledButton
-						href="/collections/framework-field-guide-ecosystem"
-					>
+					<SmallFilledButton href="/collections/framework-field-guide-ecosystem">
 						Read now
 					</SmallFilledButton>
 					<p class={`text-style-body-medium-bold ${styles.bookPartBottomText}`}>
@@ -86,8 +86,8 @@ import Sun from "#src/views/collection-framework-field-guide/components/book-cov
 			</li>
 		</ul>
 		<p class={`text-style-headline-2 ${styles.readyToStart}`}>
-			<span class={styles.lighterBlue}>Ready to start your journey,</span> entirely
-			for free<span class={styles.lighterBlue}>?</span>
+			<span class={styles.lighterBlue}>Ready to start your journey,</span>{" "}
+			entirely for free<span class={styles.lighterBlue}>?</span>
 		</p>
 		<BigFilledButton
 			href="#why-free-story"

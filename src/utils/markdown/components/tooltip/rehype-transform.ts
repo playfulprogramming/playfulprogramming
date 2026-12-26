@@ -24,19 +24,17 @@ export const rehypeTooltips: Plugin<[], PlayfulRoot> = () => {
 			if (!isValidComponentParent(parent)) return;
 
 			const firstParagraph = node.children.find((e) => e.type === "element");
-			if (
-				!(firstParagraph?.type === "element" && firstParagraph.tagName === "p")
-			)
+			if (!(
+				firstParagraph?.type === "element" && firstParagraph.tagName === "p"
+			))
 				return;
 
 			const firstText = firstParagraph.children[0];
-			if (
-				!(
-					firstText?.type === "element" &&
-					["strong", "em"].includes(firstText.tagName) &&
-					toString(firstText).endsWith(":")
-				)
-			)
+			if (!(
+				firstText?.type === "element" &&
+				["strong", "em"].includes(firstText.tagName) &&
+				toString(firstText).endsWith(":")
+			))
 				return;
 
 			// remove `firstText` from children nodes

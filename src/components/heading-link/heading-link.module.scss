@@ -148,9 +148,8 @@
 	:global(.heading-linked):has(.headingLinkContainer:focus-visible) {
 		& > span {
 			border-radius: calc(
-				var(--heading_background_corner-radius) - var(
-						--heading_background_padding
-					)
+				var(--heading_background_corner-radius) -
+					var(--heading_background_padding)
 			);
 			outline: var(--heading_background_outline-width) solid
 				var(--heading_background_outline-color);
@@ -168,9 +167,8 @@
 	:global(.heading-linked):focus-within {
 		& > span {
 			border-radius: calc(
-				var(--heading_background_corner-radius) - var(
-						--heading_background_padding
-					)
+				var(--heading_background_corner-radius) -
+					var(--heading_background_padding)
 			);
 			outline: var(--heading_background_outline-width) solid
 				var(--heading_background_outline-color);

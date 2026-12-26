@@ -124,9 +124,8 @@
 
 		padding: var(--license-modal_header_padding-vertical)
 			calc(
-				var(--license-modal_header_padding-horizontal) - var(
-						--license-modal_padding-horizontal
-					)
+				var(--license-modal_header_padding-horizontal) -
+					var(--license-modal_padding-horizontal)
 			);
 	}
 

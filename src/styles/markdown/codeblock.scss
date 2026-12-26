@@ -5,9 +5,8 @@
 	--code-block_padding: var(--spc-2x);
 	--code-block_corner-radius: var(--corner-radius_l);
 	--code-block_inner-corner-radius: calc(
-		var(--code-block_corner-radius) - var(--code-block_padding) - var(
-				--code-block_border_width
-			)
+		var(--code-block_corner-radius) - var(--code-block_padding) -
+			var(--code-block_border_width)
 	);
 
 	--code-block_header_gap: var(--spc-4x);

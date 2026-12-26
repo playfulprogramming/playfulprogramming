@@ -32,19 +32,15 @@ const href = localizeHref(`/people/${author.id}`, { locale: author.locale });
 		</p>
 		<p class={`text-style-body-large ${styles.authorTextContainer}`}>
 			<span class={`text-style-body-medium-bold ${styles.authorArticles}`}>
-				{
-					m.title_n_articles({
-						count: author.totalPostCount.toLocaleString(locale),
-					})
-				}
+				{m.title_n_articles({
+					count: author.totalPostCount.toLocaleString(locale),
+				})}
 			</span>
 			<span class={styles.authorMetaSeperatorDot}>•</span>
 			<span class={`text-style-body-medium-bold ${styles.authorWordCount}`}>
-				{
-					m.title_n_words({
-						count: author.totalWordCount.toLocaleString(locale),
-					})
-				}
+				{m.title_n_words({
+					count: author.totalWordCount.toLocaleString(locale),
+				})}
 			</span>
 		</p>
 	</div>

@@ -34,15 +34,13 @@ const suggestedArticlesWithAuthors = await Promise.all(
 	{m.title_related_posts()}
 </h2>
 <ul class={style.suggestedPostList}>
-	{
-		suggestedArticlesWithAuthors.map((suggestedPost) => (
-			<RelatedPostsCard
-				title={suggestedPost.title}
-				href={localizeHref(`/posts/${suggestedPost.slug}`, {
-					locale: suggestedPost.locale,
-				})}
-				authors={suggestedPost.authorsMeta}
-			/>
-		))
-	}
+	{suggestedArticlesWithAuthors.map((suggestedPost) => (
+		<RelatedPostsCard
+			title={suggestedPost.title}
+			href={localizeHref(`/posts/${suggestedPost.slug}`, {
+				locale: suggestedPost.locale,
+			})}
+			authors={suggestedPost.authorsMeta}
+		/>
+	))}
 </ul>

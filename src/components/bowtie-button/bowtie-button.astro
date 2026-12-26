@@ -17,7 +17,9 @@ const { className, href } = Astro.props;
 	<div aria-hidden="true" class="buttonIcon">
 		<slot name="leftIcon" />
 	</div>
-	<span class="innerText"><slot /></span>
+	<span class="innerText">
+		<slot />
+	</span>
 	<div class={`${styles.bowtieVisibility}`}>
 		<div data-bowtie class={`${styles.bowties}`}></div>
 	</div>

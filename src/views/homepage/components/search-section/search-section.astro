@@ -44,19 +44,17 @@ const searchPath = localizeHref("/search", { locale });
 		aria-label={m.label_post_tags()}
 		role="list"
 	>
-		{
-			tagsToDisplay.map((tag) => (
-				<li>
-					<Chip
-						href={`${searchPath}?${buildSearchQuery({
-							searchQuery: "*",
-							filterTags: [tag[0]],
-						})}`}
-					>
-						{tag[1].displayName}
-					</Chip>
-				</li>
-			))
-		}
+		{tagsToDisplay.map((tag) => (
+			<li>
+				<Chip
+					href={`${searchPath}?${buildSearchQuery({
+						searchQuery: "*",
+						filterTags: [tag[0]],
+					})}`}
+				>
+					{tag[1].displayName}
+				</Chip>
+			</li>
+		))}
 	</ul>
 </section>
