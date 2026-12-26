@@ -1,0 +1,17 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"printWidth": 80,
+	"sortPackageJson": false,
+	"ignorePatterns": [
+		"dist",
+		"*.md",
+		"*.min.js",
+		"content/*/posts/**",
+		"content/*/collections/**",
+		"public/mockServiceWorker.js",
+		"public/sw.js",
+		"public/uninstall-sw.js",
+		"e2e/.playwright"
+	]
+}

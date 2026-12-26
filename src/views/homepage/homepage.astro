@@ -90,15 +90,13 @@ const collectionsWithAuthors = await Promise.all(
 		aria-labelledby="collections-header"
 		class={styles.collectionsGrid}
 	>
-		{
-			collectionsWithAuthors.map(({ collection, authors }) => (
-				<CollectionCard
-					collection={collection}
-					authors={authors}
-					headingTag="h3"
-				/>
-			))
-		}
+		{collectionsWithAuthors.map(({ collection, authors }) => (
+			<CollectionCard
+				collection={collection}
+				authors={authors}
+				headingTag="h3"
+			/>
+		))}
 	</ul>
 </section>
 

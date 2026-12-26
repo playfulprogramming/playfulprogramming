@@ -255,6 +255,7 @@ export const events = [
 		is_online: false,
 		is_recurring: false,
 		has_event_page: true,
-		event_banner_src: "/custom-content/views/sacramento-bootcamp-2027/tower_bridge.png"
+		event_banner_src:
+			"/custom-content/views/sacramento-bootcamp-2027/tower_bridge.png",
 	},
 ] satisfies Event[];

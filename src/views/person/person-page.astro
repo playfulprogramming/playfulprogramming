@@ -46,74 +46,68 @@ const postAuthors = new Map(
 	<ProfileSection person={person} />
 	<section class={styles.contentContainer}>
 		<SubHeader tag="h2" text={m.title_achievements()} id="achievements">
-			{
-				showAchievementToggle && (
-					<Button
-						id="view-all-achievements"
-						tag="button"
-						type="button"
-						aria-label={m.label_view_all_achievements()}
-						aria-pressed="false"
-						data-view-all-text={m.action_view_all()}
-						data-view-less-text={m.action_view_less()}
-					>
-						{m.action_view_all()}
-					</Button>
-				)
-			}
+			{showAchievementToggle && (
+				<Button
+					id="view-all-achievements"
+					tag="button"
+					type="button"
+					aria-label={m.label_view_all_achievements()}
+					aria-pressed="false"
+					data-view-all-text={m.action_view_all()}
+					data-view-less-text={m.action_view_less()}
+				>
+					{m.action_view_all()}
+				</Button>
+			)}
 		</SubHeader>
 		<ul
 			class={styles.achievementsContainer}
 			role="list"
 			aria-labelledby="achievements"
 		>
-			{
-				achievementsMeta.map((ach, i) => {
-					const shouldShow = i < numberOfAchievementsToShowAtStart;
-					return (
-						<li
-							data-hide-initially={!shouldShow}
-							style={shouldShow ? "" : "display: none;"}
-						>
-							<AchievementCard achievement={ach} />
-						</li>
-					);
-				})
-			}
+			{achievementsMeta.map((ach, i) => {
+				const shouldShow = i < numberOfAchievementsToShowAtStart;
+				return (
+					<li
+						data-hide-initially={!shouldShow}
+						style={shouldShow ? "" : "display: none;"}
+					>
+						<AchievementCard achievement={ach} />
+					</li>
+				);
+			})}
 		</ul>
-		{
-			postsToDisplay.length
-				? [
-						<SubHeader
-							tag="h2"
-							text={m.title_recent_articles()}
-							id="recent-articles-header"
-						>
-							{showPostsToggle && (
-								<Button
-									tag="a"
-									href={localizeHref(
-										`/search?${buildSearchQuery({
-											searchQuery: "*",
-											filterAuthors: [person.id],
-										})}`,
-										{ locale },
-									)}
-									aria-labelledby="recent-articles-header"
-								>
-									{m.action_view_all()}
-								</Button>
-							)}
-						</SubHeader>,
-						<PostCardGrid
-							aria-labelledby={"recent-articles-header"}
-							postsToDisplay={postsToDisplay}
-							postAuthors={postAuthors}
-							postHeadingTag="h3"
-						/>,
-					]
-				: undefined
-		}
+		{postsToDisplay.length
+			? [
+					<SubHeader
+						tag="h2"
+						text={m.title_recent_articles()}
+						id="recent-articles-header"
+					>
+						{showPostsToggle && (
+							<Button
+								tag="a"
+								href={localizeHref(
+									`/search?${buildSearchQuery({
+										searchQuery: "*",
+										filterAuthors: [person.id],
+									})}`,
+									{ locale },
+								)}
+								aria-labelledby="recent-articles-header"
+							>
+								{m.action_view_all()}
+							</Button>
+						)}
+					</SubHeader>,
+					<PostCardGrid
+						aria-labelledby={"recent-articles-header"}
+						postsToDisplay={postsToDisplay}
+						postAuthors={postAuthors}
+						postHeadingTag="h3"
+					/>,
+				]
+			: undefined}
 	</section>
 </div>
 

@@ -37,7 +37,9 @@ const { partners, nonPartners } = people.reduce(
 
 <div class={style.allPeopleContainer}>
 	<ul class={style.peopleContainer} role="list" aria-label={m.label_partners()}>
-		{partners.map((person) => <ContributorCard person={person} />)}
+		{partners.map((person) => (
+			<ContributorCard person={person} />
+		))}
 	</ul>
 	<section>
 		<h2
@@ -51,7 +53,9 @@ const { partners, nonPartners } = people.reduce(
 			role="list"
 			aria-labelledby="contributors"
 		>
-			{nonPartners.map((person) => <ContributorCard person={person} />)}
+			{nonPartners.map((person) => (
+				<ContributorCard person={person} />
+			))}
 		</ul>
 	</section>
 </div>

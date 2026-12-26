@@ -20,8 +20,9 @@ import styles from "./quotes-container.module.scss";
 				style={{ opacity: 0, zIndex: -1 }}
 				aria-expanded={true}
 				class={`text-style-button ffg-button-base ffg-small-button ffg-filled-button ${styles.showLessButton}`}
-				>Show less</button
 			>
+				Show less
+			</button>
 		</div>
 	</div>
 	<div class={styles.quotesScrim} id="quotes-scrim"></div>
@@ -30,8 +31,9 @@ import styles from "./quotes-container.module.scss";
 		style={{ opacity: 1, zIndex: 2 }}
 		aria-expanded={false}
 		class={`text-style-button ffg-button-base ffg-small-button ffg-filled-button ${styles.showMoreButton}`}
-		>Show more</button
 	>
+		Show more
+	</button>
 </div>
 <script>
 	const quotesScrim = document.getElementById("quotes-scrim")!;

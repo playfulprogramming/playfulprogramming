@@ -56,32 +56,28 @@ const coverImgWidth = Math.max(480, Math.ceil(720 * coverImgAspectRatio));
 				<Content content={collectionHtml.content} />
 			</div>
 			<div class={styles.buttonContainer}>
-				{
-					collection.buttons?.map((button, i) => (
-						<LargeButton
-							tag="a"
-							href={button.url}
-							variant={i === 0 ? "primary-emphasized" : "primary"}
-						>
-							{button.text}
-						</LargeButton>
-					))
-				}
+				{collection.buttons?.map((button, i) => (
+					<LargeButton
+						tag="a"
+						href={button.url}
+						variant={i === 0 ? "primary-emphasized" : "primary"}
+					>
+						{button.text}
+					</LargeButton>
+				))}
 			</div>
 			<ul
 				class={styles.authorsList}
 				role="list"
 				aria-label={m.label_collection_authors()}
 			>
-				{
-					authors.map((author) => {
-						return (
-							<li class={styles.authorContainer}>
-								<AuthorCard author={author} />
-							</li>
-						);
-					})
-				}
+				{authors.map((author) => {
+					return (
+						<li class={styles.authorContainer}>
+							<AuthorCard author={author} />
+						</li>
+					);
+				})}
 			</ul>
 		</div>
 	</div>

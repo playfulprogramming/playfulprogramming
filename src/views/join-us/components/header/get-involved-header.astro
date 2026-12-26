@@ -46,9 +46,7 @@ const people = (await getPeopleByLang(locale)).map((person) => {
 				class={style.bowtieFlair}
 				aria-hidden="true"
 			/>
-			<h1 class={style.getInvolvedHeader}>
-				{m.join_us_hero_title()}
-			</h1>
+			<h1 class={style.getInvolvedHeader}>{m.join_us_hero_title()}</h1>
 			<div class={style.break}>
 				<Hr />
 			</div>
@@ -62,7 +60,8 @@ const people = (await getPeopleByLang(locale)).map((person) => {
 		<canvas
 			id="get-involved-header-canvas"
 			class={style.getInvolvedCanvas}
-			data-people={JSON.stringify(people)}></canvas>
+			data-people={JSON.stringify(people)}
+		></canvas>
 	</div>
 </section>
 

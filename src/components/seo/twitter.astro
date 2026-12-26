@@ -26,9 +26,7 @@ const {
 <meta name="twitter:site" content={siteMetadata.twitterHandle} />
 <meta name="twitter:image" content={metaImage} />
 <>
-	{
-		type === "article" && peopleData?.length === 1 && uniTwitter ? (
-			<meta property="twitter:creator" content={`@${uniTwitter}`} />
-		) : null
-	}
+	{type === "article" && peopleData?.length === 1 && uniTwitter ? (
+		<meta property="twitter:creator" content={`@${uniTwitter}`} />
+	) : null}
 </>

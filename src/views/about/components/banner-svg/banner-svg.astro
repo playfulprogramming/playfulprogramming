@@ -67,44 +67,42 @@ const positions: Array<{ x: number; y: number; r: number }> = [
 	id="banner-container"
 >
 	<div aria-hidden="true">
-		{
-			positions.map(({ x, y, r }, i) => (
-				<Picture
-					width={r * 2}
-					height={r * 2}
-					pictureAttrs={{
-						style: `--x: ${(x * 100) / 640}%; --y: ${(y * 100) / 560}%; --r: ${r / 6.4}%;`,
-					}}
-					src={people[i].profileImgMeta.relativeServerPath}
-					loading="eager"
-					class={style.personImage}
-					alt=""
-				/>
-			))
-		}
+		{positions.map(({ x, y, r }, i) => (
+			<Picture
+				width={r * 2}
+				height={r * 2}
+				pictureAttrs={{
+					style: `--x: ${(x * 100) / 640}%; --y: ${(y * 100) / 560}%; --r: ${r / 6.4}%;`,
+				}}
+				src={people[i].profileImgMeta.relativeServerPath}
+				loading="eager"
+				class={style.personImage}
+				alt=""
+			/>
+		))}
 
 		<div
-			style="left: 64.73%; top: 28.13%; transform: rotate(-10deg);"
+			style="left: 64.73%; top: 28.13%; transform: rotate(-10deg)"
 			class={style.sticker}
 			set:html={sticker_star}
 		/>
 		<div
-			style="left: 10.99%; top: 68.56%; transform: rotate(-30deg);"
+			style="left: 10.99%; top: 68.56%; transform: rotate(-30deg)"
 			class={style.sticker}
 			set:html={sticker_star}
 		/>
 		<div
-			style="left: 79.83%; top: 65.18%; transform: rotate(14deg);"
+			style="left: 79.83%; top: 65.18%; transform: rotate(14deg)"
 			class={style.sticker}
 			set:html={sticker_author}
 		/>
 		<div
-			style="left: 27.04%; top: 19.77%; transform: rotate(10deg);"
+			style="left: 27.04%; top: 19.77%; transform: rotate(10deg)"
 			class={style.sticker}
 			set:html={sticker_community}
 		/>
 		<div
-			style="left: 32.84%; top: 83.14%; transform: rotate(5deg);"
+			style="left: 32.84%; top: 83.14%; transform: rotate(5deg)"
 			class={style.sticker}
 			set:html={sticker_developer}
 		/>

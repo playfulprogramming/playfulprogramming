@@ -92,7 +92,7 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
 
       - name: Configure app
-        run: |   
+        run: |
           ${{ env.SCRIPT_PREFIX }}
 
           # Backup the original config file since 'flyctl launch' messes up the [build.args] section

@@ -92,9 +92,7 @@
 	background-color: var(--nav-btn_background-color_focused);
 	outline: solid var(--nav-btn_focus-outline_color)
 		var(--nav-btn_focus-outline_width);
-	outline-offset: calc(
-		-1 * var(--nav-btn_focus-outline_width) + 0.5px
-	); // the "0.5px" here prevents aliasing overlap around the border-radius...
+	outline-offset: calc(-1 * var(--nav-btn_focus-outline_width) + 0.5px); // the "0.5px" here prevents aliasing overlap around the border-radius...
 	box-sizing: border-box;
 }
 
@@ -109,9 +107,7 @@
 	color: var(--nav-btn_foreground-color_selected);
 	outline: solid var(--nav-btn_selected-outline_color)
 		var(--nav-btn_selected-outline_width);
-	outline-offset: calc(
-		-1 * var(--nav-btn_selected-outline_width) + 0.5px
-	); // the "0.5px" here prevents aliasing overlap around the border-radius...
+	outline-offset: calc(-1 * var(--nav-btn_selected-outline_width) + 0.5px); // the "0.5px" here prevents aliasing overlap around the border-radius...
 	box-sizing: border-box;
 }
 

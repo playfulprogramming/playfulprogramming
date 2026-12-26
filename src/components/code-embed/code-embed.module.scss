@@ -15,9 +15,8 @@
 	--code-embed_address_background_hovered: var(--tint_primary_low);
 	--code-embed_address_background_focused: var(--background_focus);
 	--code-embed_address_border-radius: calc(
-		var(--code-embed_border-radius) - var(--code-embed_padding) - var(
-				--code-embed_border-width
-			)
+		var(--code-embed_border-radius) - var(--code-embed_padding) -
+			var(--code-embed_border-width)
 	);
 	--code-embed_address_padding: var(--spc-3x);
 	--code-embed_address_color: var(--foreground_medium);
@@ -29,9 +28,8 @@
 	--code-embed_content_height: 450px;
 	--code-embed_preview_background: var(--tint_primary_low);
 	--code-embed_preview_border-radius: calc(
-		var(--code-embed_border-radius) - var(--code-embed_padding) - var(
-				--code-embed_border-width
-			)
+		var(--code-embed_border-radius) - var(--code-embed_padding) -
+			var(--code-embed_border-width)
 	);
 }
 
@@ -133,17 +131,15 @@
 
 			// only use outline for the :focus-within state, for visibility in high-contrast themes
 			outline: calc(
-					var(--code-embed_address_outline_width_focused) - var(
-							--code-embed_address_outline_width
-						)
+					var(--code-embed_address_outline_width_focused) -
+						var(--code-embed_address_outline_width)
 				)
 				solid var(--code-embed_address_outline_color_focused);
 
 			box-shadow: 0 0 0
 				calc(
-					var(--code-embed_address_outline_width_focused) - var(
-							--code-embed_address_outline_width
-						) +
+					var(--code-embed_address_outline_width_focused) -
+						var(--code-embed_address_outline_width) +
 						var(--code-embed_address_halo_width)
 				)
 				var(--code-embed_address_halo_color);

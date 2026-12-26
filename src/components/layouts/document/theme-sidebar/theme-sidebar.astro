@@ -92,73 +92,63 @@ const colorOptions = Array.from({ length: 12 });
 
 		<div class={styles.content}>
 			<fieldset class={styles.section}>
-				<legend class={styles.sectionTitle}>
-					{m.label_theme()}
-				</legend>
+				<legend class={styles.sectionTitle}>{m.label_theme()}</legend>
 				<div class={styles.modeOptions}>
-					{
-						colorModes.map(({ icon, label, mode }) => (
-							<>
-								<input
-									class={styles.choiceInput}
-									type="radio"
-									id={`theme-mode-${mode}`}
-									name="theme-mode"
-									value={mode}
-									data-theme-mode
-								/>
-								<label
-									class="button text-style-button-regular regular primary"
-									for={`theme-mode-${mode}`}
-								>
-									{icon && (
-										<span class="buttonIcon" aria-hidden="true">
-											<Icon name={icon} />
-										</span>
-									)}
-									<span class="innerText">{label}</span>
-								</label>
-							</>
-						))
-					}
-				</div>
-			</fieldset>
-
-			<fieldset class={styles.section}>
-				<legend class={styles.sectionTitle}>
-					{m.label_contrast()}
-				</legend>
-				<div class={styles.modeOptions}>
-					{
-						contrastModes.map(({ icon, label, mode }) => (
-							<>
-								<input
-									class={styles.choiceInput}
-									type="radio"
-									id={`theme-contrast-${mode}`}
-									name="theme-contrast"
-									value={mode}
-									data-theme-contrast
-								/>
-								<label
-									class="button text-style-button-regular regular primary"
-									for={`theme-contrast-${mode}`}
-								>
+					{colorModes.map(({ icon, label, mode }) => (
+						<>
+							<input
+								class={styles.choiceInput}
+								type="radio"
+								id={`theme-mode-${mode}`}
+								name="theme-mode"
+								value={mode}
+								data-theme-mode
+							/>
+							<label
+								class="button text-style-button-regular regular primary"
+								for={`theme-mode-${mode}`}
+							>
+								{icon && (
 									<span class="buttonIcon" aria-hidden="true">
 										<Icon name={icon} />
 									</span>
-									<span class="innerText">{label}</span>
-								</label>
-							</>
-						))
-					}
+								)}
+								<span class="innerText">{label}</span>
+							</label>
+						</>
+					))}
 				</div>
 			</fieldset>
 
 			<fieldset class={styles.section}>
-				<legend class={styles.sectionTitle}>
-					{m.label_font()}
-				</legend>
+				<legend class={styles.sectionTitle}>{m.label_contrast()}</legend>
+				<div class={styles.modeOptions}>
+					{contrastModes.map(({ icon, label, mode }) => (
+						<>
+							<input
+								class={styles.choiceInput}
+								type="radio"
+								id={`theme-contrast-${mode}`}
+								name="theme-contrast"
+								value={mode}
+								data-theme-contrast
+							/>
+							<label
+								class="button text-style-button-regular regular primary"
+								for={`theme-contrast-${mode}`}
+							>
+								<span class="buttonIcon" aria-hidden="true">
+									<Icon name={icon} />
+								</span>
+								<span class="innerText">{label}</span>
+							</label>
+						</>
+					))}
+				</div>
+			</fieldset>
+
+			<fieldset class={styles.section}>
+				<legend class={styles.sectionTitle}>{m.label_font()}</legend>
 				<div class={styles.fontOptions}>
 					<div class={styles.fontRow}>
 						<label class={styles.controlLabel} for="theme-heading-font">
@@ -169,17 +159,15 @@ const colorOptions = Array.from({ length: 12 });
 							id="theme-heading-font"
 							data-theme-font="brand"
 						>
-							{
-								headingFonts.map((font) => (
-									<option
-										value={font.id}
-										data-font-family={font.family}
-										style={`--styled-select_option-font-family: ${font.family}`}
-									>
-										{font.label}
-									</option>
-								))
-							}
+							{headingFonts.map((font) => (
+								<option
+									value={font.id}
+									data-font-family={font.family}
+									style={`--styled-select_option-font-family: ${font.family}`}
+								>
+									{font.label}
+								</option>
+							))}
 						</StyledSelect>
 					</div>
 
@@ -192,91 +180,77 @@ const colorOptions = Array.from({ length: 12 });
 							id="theme-body-font"
 							data-theme-font="body"
 						>
-							{
-								bodyFonts.map((font) => (
-									<option
-										value={font.id}
-										data-font-family={font.family}
-										style={`--styled-select_option-font-family: ${font.family}`}
-									>
-										{font.label}
-									</option>
-								))
-							}
+							{bodyFonts.map((font) => (
+								<option
+									value={font.id}
+									data-font-family={font.family}
+									style={`--styled-select_option-font-family: ${font.family}`}
+								>
+									{font.label}
+								</option>
+							))}
 						</StyledSelect>
 					</div>
 				</div>
 			</fieldset>
 
 			<fieldset class={styles.section}>
-				<legend class={styles.sectionTitle}>
-					{m.label_color()}
-				</legend>
+				<legend class={styles.sectionTitle}>{m.label_color()}</legend>
 				<div class={styles.colorOptions}>
 					<fieldset class={styles.paletteGroup} data-theme-palette="primary">
-						<legend class={styles.controlLabel}>
-							{m.label_primary()}
-						</legend>
+						<legend class={styles.controlLabel}>{m.label_primary()}</legend>
 						<div class={styles.palette}>
-							{
-								colorOptions.map((_, index) => (
-									<span class={styles.swatchOption}>
-										<input
-											class={styles.choiceInput}
-											type="radio"
-											id={`theme-primary-color-${index}`}
-											name="theme-primary-color"
-											value={String(index * 30)}
-											aria-label={m.label_primary_color_option({
-												number: String(index + 1),
-											})}
-											data-theme-color-option
-										/>
-										<label
-											class={styles.swatch}
-											for={`theme-primary-color-${index}`}
-											style={`--swatch-hue: ${index * 30}`}
-										/>
-									</span>
-								))
-							}
+							{colorOptions.map((_, index) => (
+								<span class={styles.swatchOption}>
+									<input
+										class={styles.choiceInput}
+										type="radio"
+										id={`theme-primary-color-${index}`}
+										name="theme-primary-color"
+										value={String(index * 30)}
+										aria-label={m.label_primary_color_option({
+											number: String(index + 1),
+										})}
+										data-theme-color-option
+									/>
+									<label
+										class={styles.swatch}
+										for={`theme-primary-color-${index}`}
+										style={`--swatch-hue: ${index * 30}`}
+									/>
+								</span>
+							))}
 						</div>
 					</fieldset>
 
 					<fieldset class={styles.paletteGroup} data-theme-palette="secondary">
-						<legend class={styles.controlLabel}>
-							{m.label_secondary()}
-						</legend>
+						<legend class={styles.controlLabel}>{m.label_secondary()}</legend>
 						<div class={styles.palette}>
-							{
-								colorOptions.map((_, index) => (
-									<span class={styles.swatchOption}>
-										<input
-											class={styles.choiceInput}
-											type="radio"
-											id={`theme-secondary-color-${index}`}
-											name="theme-secondary-color"
-											value={String(index * 30)}
-											aria-label={m.label_secondary_color_option({
-												number: String(index + 1),
-											})}
-											data-theme-color-option
-										/>
-										<label
-											class={styles.swatch}
-											for={`theme-secondary-color-${index}`}
-											style={`--swatch-hue: ${index * 30}`}
-										/>
-									</span>
-								))
-							}
+							{colorOptions.map((_, index) => (
+								<span class={styles.swatchOption}>
+									<input
+										class={styles.choiceInput}
+										type="radio"
+										id={`theme-secondary-color-${index}`}
+										name="theme-secondary-color"
+										value={String(index * 30)}
+										aria-label={m.label_secondary_color_option({
+											number: String(index + 1),
+										})}
+										data-theme-color-option
+									/>
+									<label
+										class={styles.swatch}
+										for={`theme-secondary-color-${index}`}
+										style={`--swatch-hue: ${index * 30}`}
+									/>
+								</span>
+							))}
 						</div>
 					</fieldset>
 
 					<div class={styles.surpriseGroup}>
-						<p class={styles.controlLabel}>
-							{m.label_surprise_me()}
-						</p>
+						<p class={styles.controlLabel}>{m.label_surprise_me()}</p>
 						<Button
 							tag="button"
 							type="button"

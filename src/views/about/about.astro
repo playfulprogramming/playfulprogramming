@@ -82,17 +82,15 @@ const tags = [
 		<Links />
 		<Content content={content2.content} />
 		<ul class={style.peopleContainer} role="list">
-			{
-				people.map((person) => (
-					<ContributorCard
-						overrides={{
-							isPartner: false,
-							roles: [m.role_board_member(), ...(person.boardRoles ?? [])],
-						}}
-						person={person}
-					/>
-				))
-			}
+			{people.map((person) => (
+				<ContributorCard
+					overrides={{
+						isPartner: false,
+						roles: [m.role_board_member(), ...(person.boardRoles ?? [])],
+					}}
+					person={person}
+				/>
+			))}
 		</ul>
 		<Content content={content3.content} />
 		<hr />
@@ -102,32 +100,30 @@ const tags = [
 		</h2>
 
 		<ul class={style.licenses} role="list" aria-labelledby="licenses">
-			{
-				tags.map((tag) => (
-					<li>
-						<License
-							client:visible
-							name={tag.displayName}
-							explainerHtml={tag.explainerHtml}
-							image={tag.image}
-							action={
-								tag.explainerType === "license"
-									? m.action_view_license()
-									: m.action_view_attribution()
-							}
-							actionLabel={
-								tag.explainerType === "license"
-									? m.label_view_license_for({
-											displayName: tag.displayName,
-										})
-									: m.label_view_attribution_for({
-											displayName: tag.displayName,
-										})
-							}
-						/>
-					</li>
-				))
-			}
+			{tags.map((tag) => (
+				<li>
+					<License
+						client:visible
+						name={tag.displayName}
+						explainerHtml={tag.explainerHtml}
+						image={tag.image}
+						action={
+							tag.explainerType === "license"
+								? m.action_view_license()
+								: m.action_view_attribution()
+						}
+						actionLabel={
+							tag.explainerType === "license"
+								? m.label_view_license_for({
+										displayName: tag.displayName,
+									})
+								: m.label_view_attribution_for({
+										displayName: tag.displayName,
+									})
+						}
+					/>
+				</li>
+			))}
 		</ul>
 
 		<p>

@@ -85,17 +85,15 @@ const analyticsSetupScript = `
 			href="/icons/icon-512x512.png?v=2a"
 		/>
 		<script defer src="/uninstall-sw.js" is:inline></script>
-		{
-			enableAnalytics && (
-				<script
-					is:inline
-					async
-					data-domain="playfulprogramming.com"
-					src="/areyoumyuser/js/script.js"
-					data-api="/areyoumyuser/api/event"
-				/>
-			)
-		}
+		{enableAnalytics && (
+			<script
+				is:inline
+				async
+				data-domain="playfulprogramming.com"
+				src="/areyoumyuser/js/script.js"
+				data-api="/areyoumyuser/api/event"
+			/>
+		)}
 		{enableAnalytics && <script is:inline set:html={analyticsSetupScript} />}
 		<slot name="head" />
 	</head>

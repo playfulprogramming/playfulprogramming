@@ -15,22 +15,20 @@ const { title, href, authors } = Astro.props;
 ---
 
 <li {...getHrefContainerProps(href)} class={style.container}>
-	<a href={href} class={`text-style-body-medium-bold ${style.articleTitle}`}
-		>{title}
+	<a href={href} class={`text-style-body-medium-bold ${style.articleTitle}`}>
+		{title}
 	</a>
 
 	<span class={`text-style-body-small-bold ${style.authorsList}`}>
-		{
-			authors.map((author, i) => (
-				<a
-					href={localizeHref(`/people/${author.id}`, {
-						locale: author.locale,
-					})}
-					class={style.authorName}
-				>
-					{[author.name, i + 1 < authors.length ? "," : ""]}
-				</a>
-			))
-		}
+		{authors.map((author, i) => (
+			<a
+				href={localizeHref(`/people/${author.id}`, {
+					locale: author.locale,
+				})}
+				class={style.authorName}
+			>
+				{[author.name, i + 1 < authors.length ? "," : ""]}
+			</a>
+		))}
 	</span>
 </li>

@@ -40,7 +40,7 @@ Once you have everything installed, you'll have access to several helpful comman
 
 - `pnpm run dev`: Starts the development server. This is what you'll use most often while working on changes. It gives you a live preview of the site that updates as you make changes.
 
-- `pnpm run format`: Automatically formats all your code using Prettier. Think of this as tidying up your room - it makes everything neat and consistent! Always run this before submitting your changes.
+- `pnpm run format`: Automatically formats all your code using oxfmt. Think of this as tidying up your room - it makes everything neat and consistent! Always run this before submitting your changes.
 
 - `pnpm run lint`: Checks your code for potential problems. If it finds any issues, it will let you know what they are and how to fix them.
 
@@ -212,14 +212,14 @@ We review all contributions to maintain quality and consistency. Here's what you
 
 ### Code Style and Formatting
 
-We use Prettier to maintain consistent code formatting across the project. This takes the hassle out of styling decisions - no more debates about tabs vs spaces!
+We use oxfmt to maintain consistent code formatting across the project. This takes the hassle out of styling decisions - no more debates about tabs vs spaces!
 
 Here's what you need to know:
 
 1. Always run `pnpm run format` before submitting your PR. This ensures your code follows our formatting standards.
     - This should be done automatically, but it does not hurt to make sure.
 
-2. If you're using VS Code (our recommended editor), you can install the Prettier extension and set it to "Format on Save". This way, your code will always be formatted correctly as you work.
+2. If you're using VS Code (our recommended editor), you can install the Oxc extension and set it to "Format on Save". This way, your code will always be formatted correctly as you work.
 
 Beyond formatting, here are some style guidelines we follow:
 
@@ -228,7 +228,7 @@ Beyond formatting, here are some style guidelines we follow:
 3. Break long functions into smaller, focused ones
 4. Use TypeScript types to make your code more maintainable
 
-If you're new to Prettier or TypeScript, don't worry! The formatting commands will help you get things right, and we're happy to help with type definitions during code review.
+If you're new to oxfmt or TypeScript, don't worry! The formatting commands will help you get things right, and we're happy to help with type definitions during code review.
 
 ### Documentation
 
@@ -242,10 +242,10 @@ If you're adding new features, please include:
 
 If you're using Visual Studio Code (VS Code), which we recommend, here's how to get the best experience:
 
-1. Install the "Prettier - Code formatter" extension from the VS Code marketplace
+1. Install the "Oxc" extension (`oxc.oxc-vscode`) from the VS Code marketplace
 2. Open VS Code's settings (you can press Ctrl+, or Cmd+, on Mac)
 3. Search for "format on save" and check the box
-4. Search for "default formatter" and select "Prettier" from the dropdown
+4. Search for "default formatter" and select "Oxc" from the dropdown
 
 That's it! Now your code will automatically format itself whenever you save a file.
 

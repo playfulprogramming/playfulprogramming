@@ -27,52 +27,68 @@ import { FirstLoop } from "#src/views/collection-big-bot-builders/components/boo
 		name="fourth"
 		class="background-repeat-layer"
 	>
-		<div slot="left"><FourthLoop client:load /></div>
+		<div slot="left">
+			<FourthLoop client:load />
+		</div>
 		<div
 			slot="center"
-			style="max-width: min(var(--max-width_small),100vw,100vh); width: 100vw;"
+			style="max-width: min(var(--max-width_small), 100vw, 100vh); width: 100vw"
 		>
 			<FourthCenter />
 		</div>
-		<div slot="right"><FourthLoop client:load /></div>
+		<div slot="right">
+			<FourthLoop client:load />
+		</div>
 	</BookCoverLayer>
 	<BookCoverLayer
 		moveOnScrollBy={0.2}
 		name="third"
 		class="background-repeat-layer"
 	>
-		<div slot="left"><ThirdLoop client:load /></div>
+		<div slot="left">
+			<ThirdLoop client:load />
+		</div>
 		<div
 			slot="center"
-			style="max-width: min(var(--max-width_small),100vw,100vh); width: 100vw;"
+			style="max-width: min(var(--max-width_small), 100vw, 100vh); width: 100vw"
 		>
 			<ThirdCenter />
 		</div>
-		<div slot="right"><ThirdLoop client:load /></div>
+		<div slot="right">
+			<ThirdLoop client:load />
+		</div>
 	</BookCoverLayer>
 	<BookCoverLayer
 		moveOnScrollBy={0.1}
 		name="second"
 		class="background-repeat-layer"
 	>
-		<div slot="left"><SecondLoop side="left" client:load /></div>
+		<div slot="left">
+			<SecondLoop side="left" client:load />
+		</div>
 		<div
 			slot="center"
 			class="unclipped-center"
-			style="max-width: min(var(--max-width_small),100vw,100vh); width: 100vw;"
+			style="max-width: min(var(--max-width_small), 100vw, 100vh); width: 100vw"
 		>
 			<SecondCenter />
 		</div>
-		<div slot="right"><SecondLoop side="right" client:load /></div>
+		<div slot="right">
+			<SecondLoop side="right" client:load />
+		</div>
 	</BookCoverLayer>
 	<BookCoverLayer name="first" class="background-repeat-layer">
-		<div slot="left"><FirstLoop client:load /></div>
+		<div slot="left">
+			<FirstLoop client:load />
+		</div>
 		<div
 			slot="center"
-			style="max-width: min(var(--max-width_small),100vw,100vh); width: 100vw;"
+			style="max-width: min(var(--max-width_small), 100vw, 100vh); width: 100vw"
 		>
 			<FirstCenter />
 		</div>
-		<div slot="right"><FirstLoop client:load /></div>
+		<div slot="right">
+			<FirstLoop client:load />
+		</div>
 	</BookCoverLayer>
 </BookCoverContainer>

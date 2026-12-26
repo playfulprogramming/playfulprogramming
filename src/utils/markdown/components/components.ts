@@ -43,7 +43,10 @@ export interface ComponentNode<Props = object> extends hast.Node {
 }
 
 export type PlayfulNode =
-	PlayfulRoot | HtmlNode | ComponentNode | ComponentMarkupNode;
+	| PlayfulRoot
+	| HtmlNode
+	| ComponentNode
+	| ComponentMarkupNode;
 
 export function isComponentNode(node: unknown): node is ComponentNode {
 	return !!(

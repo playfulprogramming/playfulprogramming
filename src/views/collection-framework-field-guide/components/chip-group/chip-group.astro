@@ -36,24 +36,24 @@ const uniqueTags = Array.from(new Set(tagTable.flat()));
 
 <div data-chip-group-container class="chip-group-container">
 	<ul aria-label={ariaLabel} class="srOnly">
-		{uniqueTags.map((tag) => <li>{tag}</li>)}
+		{uniqueTags.map((tag) => (
+			<li>{tag}</li>
+		))}
 	</ul>
 	<ul class="tag-list" aria-hidden={true}>
-		{
-			tagTable.map((_, i) => (
-				<InfiniteLoopSlider
-					duration={random(MIN_DURATION, MAX_DURATION)}
-					reverse={i % 2 === 1}
-				>
-					{tagTable[i].map((tag) => (
-						<li class="text-style-body-medium-bold tag">{tag}</li>
-					))}
-					{tagTable[i].map((tag) => (
-						<li class="text-style-body-medium-bold tag">{tag}</li>
-					))}
-				</InfiniteLoopSlider>
-			))
-		}
+		{tagTable.map((_, i) => (
+			<InfiniteLoopSlider
+				duration={random(MIN_DURATION, MAX_DURATION)}
+				reverse={i % 2 === 1}
+			>
+				{tagTable[i].map((tag) => (
+					<li class="text-style-body-medium-bold tag">{tag}</li>
+				))}
+				{tagTable[i].map((tag) => (
+					<li class="text-style-body-medium-bold tag">{tag}</li>
+				))}
+			</InfiniteLoopSlider>
+		))}
 	</ul>
 	<div class="fade"></div>
 	<button

@@ -53,27 +53,23 @@ const isPartner =
 	<div class={style.info}>
 		<span class={`${style.name} text-style-body-large-bold`}>
 			{person.name}
-			{
-				isPartner && (
-					<span class={`text-style-body-small-bold ${style.partnerLabel}`}>
-						<img width="16" height="16" src="/flair/bowtie.svg" alt="" />
-						{m.label_partner()}
-					</span>
-				)
-			}
+			{isPartner && (
+				<span class={`text-style-body-small-bold ${style.partnerLabel}`}>
+					<img width="16" height="16" src="/flair/bowtie.svg" alt="" />
+					{m.label_partner()}
+				</span>
+			)}
 		</span>
 		<ul
 			class={`${style.roles} text-style-body-small`}
 			aria-label={m.desc_person_roles()}
 			role="list"
 		>
-			{
-				roles.map((role, i, arr) => (
-					<li role="listitem">
-						{[role, i < arr.length - 1 && <span aria-hidden="true">, </span>]}
-					</li>
-				))
-			}
+			{roles.map((role, i, arr) => (
+				<li role="listitem">
+					{[role, i < arr.length - 1 && <span aria-hidden="true">, </span>]}
+				</li>
+			))}
 		</ul>
 	</div>
 

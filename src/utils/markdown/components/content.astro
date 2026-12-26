@@ -14,16 +14,14 @@ export interface Props {
 const content = Astro.props.content;
 ---
 
-{
-	content?.map((node) => {
-		if (isHtmlNode(node)) {
-			return <Fragment set:html={node.innerHtml} />;
-		} else if (isComponentNode(node)) {
-			const Component = components[node.component];
+{content?.map((node) => {
+	if (isHtmlNode(node)) {
+		return <Fragment set:html={node.innerHtml} />;
+	} else if (isComponentNode(node)) {
+		const Component = components[node.component];
 
-			return <Component children={node.children} {...(node.props as any)} />;
-		} else if (isRoot(node)) {
-			return <Astro.self content={node.children} />;
-		}
-	})
-}
+		return <Component children={node.children} {...(node.props as any)} />;
+	} else if (isRoot(node)) {
+		return <Astro.self content={node.children} />;
+	}
+})}

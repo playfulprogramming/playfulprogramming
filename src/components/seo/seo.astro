@@ -51,17 +51,13 @@ const currentPath = removeTrailingSlash(
 );
 ---
 
-<title>
-	{title ? `${title} | ${siteMetadata.title}` : siteMetadata.title}
-</title>
+<title>{title ? `${title} | ${siteMetadata.title}` : siteMetadata.title}</title>
 <>
-	{
-		canonical ? (
-			<link rel="canonical" href={canonical} />
-		) : (
-			<link rel="canonical" href={currentPath} />
-		)
-	}
+	{canonical ? (
+		<link rel="canonical" href={canonical} />
+	) : (
+		<link rel="canonical" href={currentPath} />
+	)}
 </>
 <meta property="name" content={siteMetadata.title} />
 <meta name="description" content={metaDescription} />
@@ -123,25 +119,19 @@ const currentPath = removeTrailingSlash(
 	title={m.seo_json_feed_title({ siteTitle: siteMetadata.title })}
 />
 <>
-	{
-		type === "article" && (
-			<Article
-				keywords={keywords}
-				editedTime={editedTime}
-				publishedTime={publishedTime}
-				peopleData={peopleData}
-			/>
-		)
-	}
+	{type === "article" && (
+		<Article
+			keywords={keywords}
+			editedTime={editedTime}
+			publishedTime={publishedTime}
+			peopleData={peopleData}
+		/>
+	)}
 </>
 <>
-	{
-		type === "book" && (
-			<Book publishedTime={publishedTime} peopleData={peopleData} isbn={isbn} />
-		)
-	}
+	{type === "book" && (
+		<Book publishedTime={publishedTime} peopleData={peopleData} isbn={isbn} />
+	)}
 </>
-<>
-	{type === "profile" && <Profile peopleData={peopleData} />}
-</>
+<>{type === "profile" && <Profile peopleData={peopleData} />}</>
 <slot />
