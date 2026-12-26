@@ -1,52 +1,14 @@
 // @ts-check
-import { globSync, readFileSync } from "node:fs";
-
-const VARS_USED_AT_RUNTIME = [
-	// banner-svg.astro mouse-tracking animation vars
-	"--x",
-	"--y",
-	"--r",
-	// file-picker.tsx getBoundingClientRect positioning
-	"--file-picker-top",
-	"--file-picker-left",
-	"--file-picker-width",
-	"--file-picker-height",
-	// resizeable-panels.tsx panelHeight prop
-	"--resizeable-panels-height",
-	// repeat-background.tsx aspectRatio prop
-	"--svgAspectRatio",
-	// Shiki syntax highlighting set by Shiki at render time
-	"--shiki-dark",
-	"--shiki-dark-font-style",
-	"--shiki-dark-font-weight",
-	"--shiki-dark-text-decoration",
-	// search-topbar.tsx sticky header offset measured via JS
-	"--topbar-header-height",
-	// infinite-loop-slider.astro style={{}} prop
-	"--duration",
-	"--direction",
-];
-
-// files can't know what files exist without global context
-function collectCustomProperties() {
-	const customProperties = Object.fromEntries(
-		VARS_USED_AT_RUNTIME.map((name) => [name, ""]),
-	);
-
-	for (const file of globSync("src/**/*.{scss,astro,css}")) {
-		const contents = readFileSync(file, "utf8");
-		for (const [, name] of contents.matchAll(/(--[\w-]+)\s*:/g)) {
-			customProperties[name] = "";
-		}
-	}
-
-	return customProperties;
-}
 
 /** @type {import('stylelint').Config} */
 export default {
-	plugins: ["stylelint-value-no-unknown-custom-properties"],
 	extends: ["stylelint-config-recommended-scss"],
+	referenceFiles: [
+		"stylelint.runtime-properties.css",
+		"src/**/*.css",
+		{ files: "src/**/*.scss", customSyntax: "postcss-scss" },
+		{ files: "src/**/*.astro", customSyntax: "postcss-html" },
+	],
 	overrides: [
 		{
 			files: ["**/*.astro"],
@@ -78,15 +40,6 @@ export default {
 			true,
 			{ ignore: ["consecutive-duplicates-with-different-values"] },
 		],
-		"csstools/value-no-unknown-custom-properties": [
-			true,
-			{
-				importFrom: [
-					{
-						customProperties: collectCustomProperties(),
-					},
-				],
-			},
-		],
+		"no-unknown-custom-properties": true,
 	},
 };
