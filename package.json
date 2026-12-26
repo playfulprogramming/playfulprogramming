@@ -157,9 +157,16 @@
 		"vitest": "^5.0.0"
 	},
 	"lint-staged": {
-		"*.{js,ts,tsx,astro}": "eslint --cache --fix",
-		"*.{js,ts,tsx,astro,jsx}": "oxfmt --no-error-on-unmatched-pattern",
-		"*.{scss,astro,css}": "stylelint"
+		"*.{js,ts,tsx,astro}": [
+			"eslint --cache --fix",
+			"oxfmt --no-error-on-unmatched-pattern"
+		],
+		"*.{scss,css}": [
+			"stylelint",
+			"oxfmt --no-error-on-unmatched-pattern"
+		],
+		"*.astro": "stylelint",
+		"!(*.{js,ts,tsx,astro,scss,css})": "oxfmt --no-error-on-unmatched-pattern"
 	},
 	"dependencies": {
 		"@internationalized/date": "^3.12.3",
