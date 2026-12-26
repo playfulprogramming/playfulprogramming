@@ -32,7 +32,7 @@
             "cache": true
         },
         "lint:css": {
-            "inputs": ["{projectRoot}/src/**/*.{scss,astro,css}"],
+            "inputs": ["{projectRoot}/src/**/*.{scss,astro,css}", "{projectRoot}/stylelint.*"],
             "command": "stylelint \"src/**/*.{scss,astro,css}\"",
             "cache": true
         },

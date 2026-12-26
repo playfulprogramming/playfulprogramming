@@ -1,0 +1,28 @@
+/* Custom properties set from script or inline styles, for no-unknown-custom-properties. */
+:root {
+	/* banner-svg.astro mouse-tracking animation */
+	--x: initial;
+	--y: initial;
+	--r: initial;
+	/* file-picker.tsx getBoundingClientRect positioning */
+	--file-picker-top: initial;
+	--file-picker-left: initial;
+	--file-picker-width: initial;
+	--file-picker-height: initial;
+	/* resizeable-panels.tsx panelHeight prop */
+	--resizeable-panels-height: initial;
+	/* repeat-background.tsx aspectRatio prop */
+	--svgAspectRatio: initial;
+	/* Set by Shiki at render time */
+	--shiki-dark: initial;
+	--shiki-dark-font-style: initial;
+	--shiki-dark-font-weight: initial;
+	--shiki-dark-text-decoration: initial;
+	/* search-topbar.tsx sticky header offset */
+	--topbar-header-height: initial;
+	/* infinite-loop-slider.astro style prop */
+	--duration: initial;
+	--direction: initial;
+	/* theme-sidebar.astro and theme-sidebar.ts color swatches */
+	--swatch-hue: initial;
+}
